@@ -11,6 +11,8 @@ An entry for the make.fun contest "Solana 1H Bar Paper Sprint (Dec 25 Wave 2)" (
 - main.py is the bot. It speaks agent-fun/bars-replay/v1 through the shim.
 - vendor/makefun_bars.py is the kit's Python shim, copied byte for byte from the kit's sdk/ as the kit's own rules tell a Python entry to do. It is unchanged.
 
+The dev bars in this kit record no volume at all, every bar's v is null, so the activity confirmation falls back to the bar's own high to low range against its 24 bar average. When a harness does supply volume the same check reads the volume instead, which is the case the kit's own baselines mention when they say a bar with no volume recorded is not held back.
+
 ## Run it
 
     python3 -P -s main.py < bars.ndjson
